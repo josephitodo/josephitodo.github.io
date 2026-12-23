@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JentleLink WhatsApp Scratch-Card Assistant — Demo | Joseph Itodo</title>
+<meta name="description" content="Interactive test-mode demo of Joseph Itodo's JentleLink WhatsApp scratch-card assistant.">
+<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0b141a;color:#e9edef}main{max-width:980px;margin:auto;padding:28px 18px}a{color:#25d366}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:760px){.grid{grid-template-columns:1fr}}.card{background:#111b21;border:1px solid #2a3942;border-radius:16px;padding:20px}.phone{background:#0b141a;border-radius:18px;padding:14px;min-height:430px}.msg{background:#202c33;border-radius:10px;padding:10px 12px;margin:8px 0;max-width:88%}.me{background:#005c4b;margin-left:auto}button{display:block;width:100%;margin:7px 0;padding:11px;border:0;border-radius:9px;background:#00a884;color:white;font-weight:700;cursor:pointer}button.alt{background:#2a3942}.warn{color:#ffd166}li{margin:7px 0}code{color:#7ee2b8}</style></head>
+<body><main><p><a href="/">← jentle.me</a></p><h1>JentleLink WhatsApp Scratch-Card Assistant</h1>
+<p>By <strong>Joseph Itodo</strong>, 200 Level BSc Statistics, Federal University of Lafia. Founder, JentleLink.</p>
+<p class="warn"><strong>Test-mode prototype.</strong> No real payment, no real PIN. Full order → payment-link → webhook → delivery chain proven in test mode on 9 December 2026. Live supplier sales are not yet enabled.</p>
+<div class="grid"><section class="card"><h2>Try the demo</h2><div class="phone" id="chat"></div><div id="actions"></div></section>
+<section class="card"><h2>How it works</h2><ol><li>Student opens WhatsApp menu and selects WAEC, NECO, NABTEB or JAMB card.</li><li>Bot shows exact price and creates a Paystack payment link.</li><li>Payment is verified by webhook signature, never by screenshot.</li><li>Supplier fallback tries a second supplier if the first fails.</li><li>PIN is delivered in chat; owner is alerted on any failure.</li></ol>
+<h2>Catalogue</h2><ul><li>WAEC Result Checker — ₦5,600</li><li>NECO Result Checker — ₦2,500</li><li>NABTEB Result Checker — ₦1,300</li><li>JAMB Registration PIN, no mock — ₦7,700</li><li>JAMB Registration PIN, with mock — ₦9,200</li><li>JAMB Mock Only — ₦3,900</li></ul>
+<h2>Tech</h2><p>WhatsApp Cloud API · Flask · Paystack webhooks · supplier fallback · owner alerts · Heroku</p>
+<h2>Behind the scenes</h2><ul id="log"><li>Waiting for selection…</li></ul></section></div>
+<p>Contact: josephnitodo@gmail.com · 08106184386</p></main>
+<script>
+const cards=[["WAEC Result Checker",5600],["NECO Result Checker",2500],["NABTEB Result Checker",1300],["JAMB PIN, no mock",7700],["JAMB PIN, with mock",9200],["JAMB Mock Only",3900]];
+const chat=document.getElementById('chat'),act=document.getElementById('actions'),log=document.getElementById('log');
+function msg(t,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=t;chat.appendChild(d)}
+function addLog(t){if(log.firstChild&&log.firstChild.textContent.startsWith('Waiting'))log.innerHTML='';const li=document.createElement('li');li.textContent=t;log.appendChild(li)}
+function menu(){chat.innerHTML='';act.innerHTML='';msg('Welcome to JentleLink. Which scratch card do you need?');cards.forEach(c=>{const b=document.createElement('button');b.textContent=c[0]+' — ₦'+c[1].toLocaleString();b.onclick=()=>order(c);act.appendChild(b)})}
+function order(c){msg(c[0],true);msg('Order summary: '+c[0]+' — ₦'+c[1].toLocaleString()+'. Tap Simulate payment to continue in test mode.');addLog('Order created: '+c[0]);addLog('Paystack test payment link generated');act.innerHTML='';const b=document.createElement('button');b.textContent='Simulate payment';b.onclick=()=>pay(c);act.appendChild(b);const r=document.createElement('button');r.className='alt';r.textContent='Back to menu';r.onclick=menu;act.appendChild(r)}
+function pay(c){msg('Payment simulated ✓',true);addLog('Webhook received; signature verified');addLog('Supplier fulfilment simulated with fallback ready');msg('Demo PIN for '+c[0]+': DEMO-****-**** (masked fake PIN, test mode only). Thank you for buying from JentleLink.');act.innerHTML='';const b=document.createElement('button');b.textContent='Buy another card';b.onclick=menu;act.appendChild(b)}
+menu();
+</script></body></html>
